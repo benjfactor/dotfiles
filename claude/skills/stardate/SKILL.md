@@ -1,6 +1,6 @@
 ---
 name: stardate
-description: Weekly work log with tool-picked highlights, derived from tooling (GitHub, Claude transcripts, notes). Use when the user says "stardate", "work log", "highlights", "weekly update", "log this win", or asks to run, add to, or export the weekly log. Subcommands - /stardate [week], /stardate add "<text>", /stardate export <range>.
+description: Weekly work log with tool-picked highlights, derived from tooling (GitHub, Claude transcripts, notes). Use when the user says "stardate", "work log", "highlights", "weekly update", "log this win", or asks to run, add to, or export the weekly log. Subcommands - /stardate [week], /stardate add "<text>", /stardate export <range>, /stardate publish <week>.
 ---
 
 # stardate
@@ -15,3 +15,6 @@ Append one line verbatim, prefixed `- YYYY-MM-DD HH:MM  `, to `notes/<current IS
 
 ## /stardate export <range>
 Range is a date range (`2026-07-01..2026-09-30`), a quarter (`2026-Q3`), or a week. Read each `log/YYYY/*.md` in range from `~/Projects/feats-of-merit` (`git -C ... show origin/main:...` for merged weeks; open `weekly/*` branches only if the user wants unmerged weeks). Collect each week's `## Highlights` bullets with their links, group them into themes, and write a short EM-ready markdown summary: themes first, each with its highlights and evidence links, then a line on friction worth knowing. Pull from `## What happened` only to fill a gap. Collaborative, modest tone; credit the group; no raw logs; under about 400 words. Save to `~/Library/Caches/stardate/export-<range>.md` and print it. Do not publish anywhere.
+
+## /stardate publish <YYYY-WNN | pending>
+Post a merged work log to Benj's vContent WSU series (`/benj-hingston/performance/weekly-status-updates/wsu-YYYY/wsu-YYYY-qN/`, title `Benj Hingston - <Friday date> QNWK`). Run `~/Projects/feats-of-merit/tools/stardate/publish.sh --week <week>` (or `--pending` for every merged log from 2026-W47 with no page; add `--dry-run` to see the plan first). Only the merged file on origin/main is used, so the week's PR must already be merged; if it is not, say so and stop. `## Also` is left out; new pages inherit access from the series. It is idempotent (matching pages are skipped, changed ones get a new revision). Report each page's title and URL from the output. The Monday `weekly.sh` run also publishes pending weeks, so this subcommand is for posting immediately after a merge.
