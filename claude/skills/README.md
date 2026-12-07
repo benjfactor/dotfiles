@@ -20,8 +20,7 @@
 | **deliver** | Ship a merged backend change: cluster vs Mission Control check, list what else ships, preview + approve (main session only), demo checks, prod on a yes, then hand the watch to **deploy-monitor**. Vendasta-specific; swap per company. |
 | **coordinator** | Main-session playbook: what stays in the main thread, subagent handoffs, where state lives, crons and long watches surviving sleep/restarts. |
 | **gcp-ci-watch** | When watching CI/CD for a branch: poll GCP Cloud Build directly (not GitHub checks). Report green/failure. Only merge if explicitly asked. On failure, always diagnose logs, fix, push, and re-watch — don't wait to be asked. |
-| **wsu** | When creating a new Weekly Status Update page: compute the correct title, gather data from GitHub/GChat/git, run the questionnaire, and create the Confluence page. |
-| **wsu-note** | When the user wants to capture a WSU-worthy moment mid-week. Appends a timestamped note to the weekly file for `/wsu` to pick up at compile time. |
+| **stardate** | Weekly work log derived from GitHub, Claude transcripts and notes; a Monday launchd job opens a PR in feats-of-merit, and `publish` posts merged weeks to vContent. Replaces `wsu` and `wsu-note`. |
 
 **Refactors:** Use at least 2–3 commits: (1) add new code + tests → commit & push, (2) switch callers to new code → commit & push, (3) remove old code → commit & push. See **green-commits/SKILL.md** and **plan-implementation-commits/SKILL.md** for details.
 
