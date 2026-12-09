@@ -20,6 +20,17 @@ gh pr view <PR_NUMBER> --repo <owner>/<repo> --json reviews,reviewDecision,numbe
 - **No approvals**: ask the user — "No approvals yet on PR #X. Proceed anyway, or wait for review?"
 - **A change request newer than the last approval, or an unreplied review thread**: stop and report it. Don't merge over it.
 
+Always list unreplied threads; `reviews` above doesn't include them, and comment-only reviews (pr-studio inline findings) don't change `reviewDecision`. A thread counts as unreplied when it is unresolved and its last comment isn't the PR author's:
+
+```bash
+gh api graphql -F owner=<owner> -F repo=<repo> -F n=<PR_NUMBER> -f query='
+query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){author{login}
+reviewThreads(first:100){nodes{isResolved first:comments(first:1){nodes{author{login} url body}} last:comments(last:1){nodes{author{login}}}}}}}}' \
+  --jq '.data.repository.pullRequest as $p | [$p.reviewThreads.nodes[] | select(.isResolved|not) | select(.last.nodes[0].author.login != $p.author.login) | {by: .first.nodes[0].author.login, url: .first.nodes[0].url, says: (.first.nodes[0].body|.[0:100])}]'
+```
+
+A non-empty list stops the merge: report each thread's author and link. Approvals don't override it.
+
 ## Step 2: Check CI status
 
 Check GitHub's reported status first — it's reliable for completed builds:
