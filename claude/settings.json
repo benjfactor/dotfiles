@@ -1,4 +1,5 @@
 {
+  "cleanupPeriodDays": 426,
   "permissions": {
     "ask": [
       "mcp__mission-control__create_delivery"
@@ -41,7 +42,10 @@
       "Bash(mscli auth:*)",
       "Bash(gh pr:*)",
       "Bash(python3 ~/.claude/plugins/*)",
+      "Bash(python3 /Users/bhingston/.claude/plugins/*)",
+      "Bash(vmock *)",
       "Bash(python3 ~/dotfiles/.claude/plugins/*)",
+      "Bash(python3.13 /Users/bhingston/.claude/plugins/cache/vendasta-dev-agent-toolkit/vendasta-pr-studio/*)",
       "Bash(mkdir -p ~/.claude/wsu*)",
       "Bash(echo * >> ~/.claude/wsu/*)",
       "Bash(cat ~/.claude/wsu/*)",
@@ -100,13 +104,14 @@
       "mcp__claude_ai_Atlassian__searchConfluenceUsingCql",
       "mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql",
       "mcp__claude_ai_Atlassian__transitionJiraIssue",
-      "mcp__claude_ai_Atlassian__updateConfluencePage"
+      "mcp__claude_ai_Atlassian__updateConfluencePage",
+      "Bash(gh api repos/vendasta/*/pulls/*/reviews:*)"
     ],
     "additionalDirectories": [
       "~/Projects/"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -179,7 +184,9 @@
     "gopls-lsp@claude-plugins-official": true,
     "compound-engineering@compound-engineering-plugin": true,
     "vendasta-pr-studio@vendasta-dev-agent-toolkit": true,
-    "caveman@caveman": true
+    "caveman@caveman": true,
+    "skill-creator@claude-plugins-official": true,
+    "datadog@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "vendasta-dev-agent-toolkit": {

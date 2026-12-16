@@ -309,6 +309,8 @@ showing up on a fifth of them, the bar has slipped.
 
 chat: off
 github: teams
+repos: off
+authors: off
 
 ## Watched chat spaces
 
@@ -318,5 +320,5 @@ AAAAIj8WMWc
 ## Watch behavior
 
 auto_rereview: off
-review_model: opus
+review_model: sonnet
 cover_human_approvals: 2

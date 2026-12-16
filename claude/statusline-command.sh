@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
 input=$(cat)
+# TEMP DEBUG: capture what each session sends; remove after diagnosing the missing context/limits.
+mkdir -p "$HOME/.cache/claude-statusline/inputs" 2>/dev/null
+printf '%s\n' "$input" > "$HOME/.cache/claude-statusline/inputs/$(printf '%s' "$input" | jq -r '.session_id // "unknown"').json" 2>/dev/null
 
 # --- Calibration mode ---------------------------------------------------------
 # The harness reports COLUMNS but draws the bar in less room than that, and

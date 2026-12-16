@@ -2,6 +2,6 @@
   "name": "Dark mode (colorblind-friendly)",
   "base": "dark-daltonized",
   "overrides": {
-    "inactive": "rgb(65,65,65)"
+    "inactive": "rgb(112,112,112)"
   }
 }

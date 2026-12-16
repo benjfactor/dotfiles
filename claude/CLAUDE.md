@@ -17,7 +17,7 @@ Write for a human skimming. Say what changed, why, and what the diff can't show 
 | **Why** | One sentence of user value, or the problem being solved. Frame as the user's outcome, not the technical work. | Yes |
 | **What** | What changed — the shape of it, not an inventory. Bullets. | Yes |
 | **Alternatives** | What was considered and rejected, and why. One line each. | When a real one was rejected |
-| **Verify** | Functional verification: what was exercised in a real environment (demo, prod, a local app) and what was observed. Left empty until that has happened. A `before\|after` table for screenshots is fine here. | Yes, after What/Alternatives |
+| **Verify** | Functional verification: what was exercised in a real environment (demo, prod, a local app) and what was observed. Left empty until that has happened. A `before\|after` table for screenshots is fine here. | When the change has behaviour or UI to exercise or show; omit it for design-doc, docs and other non-runtime PRs |
 | **Relates to** | Only links this PR "Requires" or "Replaces", or a "Follow up" (work that comes after it), each as that prefix plus the bare link; no other links, no other context. Sits at the bottom, after Verify, above the team tags. | When one of those three relationships exists |
 
 Add a heading beyond these only when it carries something they can't — a risk table, a merge-order constraint, a follow-up that would otherwise be lost. A repo's own PR skill may mandate more sections or a different name for one of these; follow it, and apply these rules to everything it leaves open.
@@ -40,7 +40,7 @@ Test both ways: if they can't approve or reject without asking a question, it's 
 
 Long rationale belongs in the commit message — cite the sha instead.
 
-Write under **Verify** only after you, Benj or an agent exercised the real thing in a real environment and observed the result (environment, build, what was checked, what was seen). CI, unit tests and lint never count. Until then it stays empty; that is the default, not a gap.
+Write under **Verify** only after you, Benj or an agent exercised the real thing in a real environment and observed the result (environment, build, what was checked, what was seen). CI, unit tests and lint never count. Until then it stays empty; that is the default, not a gap. Design-doc and docs PRs get no Verify heading at all.
 
 **Punctuation:** No em-dashes. Use a semicolon to join two independent clauses; use parentheses for an aside (interchange with commas when they read more naturally). Applies anywhere I'm speaking for Benj — PR descriptions, comments, review replies, GChat posts, etc. — not to code, commit messages, or in-chat responses.
 

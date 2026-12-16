@@ -42,6 +42,7 @@ Always create PRs as **drafts**. Do not add reviewers — that happens at the `p
 ```
 
    - Either way, prepend a Jira link as the **very first line** if a ticket can be inferred (e.g. branch `KAT-1309/foo` → `[KAT-1309](https://vendasta.jira.com/browse/KAT-1309)`). Omit if no ticket.
+   - **Subtask work:** the branch carries the parent key, so when the work is tracked by a subtask, make the first line the subtask link followed by the parent (e.g. `[KAT-1659](…/KAT-1659) (parent [KAT-1658](…/KAT-1658))`). Relates to holds only Requires / Replaces / Follow up links, so the parent does not go there. Ask or check Jira if unsure whether a subtask exists.
    - Always append `🤖 Generated with [Claude Code](https://claude.com/claude-code)` at the end.
    - Jira base URL: `https://vendasta.jira.com/browse/`
 

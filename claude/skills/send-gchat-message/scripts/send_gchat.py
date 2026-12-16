@@ -58,6 +58,9 @@ PEOPLE = {
     "craig":  "users/101609381686230694100",  # Craig Kumick
     "daniel": "users/107059066615888383168",  # Daniel Ngo
     "will":   "users/116331619409537721608",  # Will Fawcett
+    "iain":   "users/100339649682711216607",  # Iain Workman
+    "luis":   "users/117541807040106341241",  # Luis Alejandro Suárez Valderrama
+    "dorian": "users/115094493763152510939",  # Dorian Thiessen
 }
 
 

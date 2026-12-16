@@ -16,6 +16,7 @@ Use this skill when starting new work that should live in its own worktree and b
   - ✅ Correct: `KAT-1376/use-immutable-ids`, `KAT-1384/outlook-reply-is-contact`
   - ❌ Wrong: `kat-1376/use-immutable-ids`, `kat-1384/outlook-reply-is-contact` (lowercase ticket — hook appends no Jira ID)
   - ⚠️ Works, but off-style: `KAT-1376-use-immutable-ids` (the hook accepts it; prefer the slash)
+- **Subtasks use the parent ticket:** for work tracked as a Jira subtask, both the worktree path and the branch use the **parent** key, not the subtask's (subtask KAT-1659 of KAT-1658 → `email-kat-1658-email-subscriptions-admin`, `KAT-1658/email-subscriptions-admin`). The subtask key goes in the PR description alongside the parent (see `open-pr`).
 - **Base:** Create the branch from `origin/master`. The branch must **not** track `origin/master`; it should track `origin/{TICKET}/{description}` so pushes go to the feature branch (see Remote tracking below).
 
 ## When to use
