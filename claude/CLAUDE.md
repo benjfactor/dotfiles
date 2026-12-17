@@ -67,6 +67,7 @@ The main thread stays free for Benj's next ask, so it coordinates and hands off.
 - **Touch as little as the change needs.** Don't rewrite comments, reflow code, or reformat files the change didn't otherwise require — a reviewer shouldn't have to read past noise to find the diff. Never run a blanket formatter (`prettier --write`, `gofmt -w`) over a file; format only what you wrote. Many repo files are already unformatted and no CI step gates on it, so "fixing" them is pure churn.
 - **Comments I write stay terse.** Only what the code cannot say — a non-obvious why, a constraint, a rejected alternative. One or two lines is usually enough; past ~5 needs a reason. Long rationale goes in the commit message. This governs new comments, not a pass over existing ones.
 - **After every `ce:plan` completes:** immediately invoke the `plan-commit-to-worktree` skill without waiting for the user to ask. It moves the plan file into a new worktree and commits it.
+- **Report to Bridge.** When your draft PR is done, you're blocked on Benj, you park the work or it's finished, call `mcp__bridge__bridge_report` (`ready`, `needs-you` with the question as the note, `parked`, `done`); fall back to the `bridge-report` CLI if the tool is missing.
 
 ## PR Reviews
 - Always tag `@vendasta/meerkats` in PR descriptions.
