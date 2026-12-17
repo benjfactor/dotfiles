@@ -73,7 +73,7 @@ The main thread stays free for Benj's next ask, so it coordinates and hands off.
 - Always tag `@vendasta/meerkats` in PR descriptions.
 - Use the `pr-ready` skill when marking PRs ready for review.
 - Use the `notify-pr-channels` skill for Google Chat notifications.
-  - Meerkats team PR channel: `AAAAIj8WMWc` (always @Craig and @Daniel)
+  - Meerkats team PR channel: `AAAAIj8WMWc` (always @Craig, @Daniel and @Kris)
 
 ## Bash Tool Rules
 - For commands that must run inside a specific directory, use the tool's built-in directory flag instead of `cd <dir> && <command>`:
